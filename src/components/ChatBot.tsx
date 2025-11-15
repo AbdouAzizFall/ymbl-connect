@@ -74,7 +74,7 @@ export const ChatBot = ({ language = "fr" }: { language?: string }) => {
     return (
       <Button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-4 right-4 rounded-full w-14 h-14 shadow-lg z-50"
+        className="fixed bottom-4 right-4 rounded-full w-14 h-14 shadow-lg z-50 hover:scale-110 transition-transform duration-300 animate-fade-in"
         size="icon"
       >
         <MessageCircle className="w-6 h-6" />
@@ -83,7 +83,7 @@ export const ChatBot = ({ language = "fr" }: { language?: string }) => {
   }
 
   return (
-    <Card className="fixed bottom-4 right-4 w-96 shadow-2xl z-50 border-border">
+    <Card className="fixed bottom-4 right-4 w-96 shadow-2xl z-50 border-border animate-scale-in">
       <CardHeader className="flex flex-row items-center justify-between py-3">
         <div>
           <CardTitle className="text-lg">{t.title}</CardTitle>
@@ -111,7 +111,7 @@ export const ChatBot = ({ language = "fr" }: { language?: string }) => {
             {messages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"} animate-fade-in`}
               >
                 <div
                   className={`rounded-lg px-4 py-2 max-w-[80%] ${
