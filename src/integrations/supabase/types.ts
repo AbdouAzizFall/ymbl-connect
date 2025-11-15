@@ -14,16 +14,216 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      duplicate_checks: {
+        Row: {
+          created_at: string | null
+          date_of_birth: string
+          document_type: Database["public"]["Enums"]["document_type"]
+          full_name: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          date_of_birth: string
+          document_type: Database["public"]["Enums"]["document_type"]
+          full_name: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          date_of_birth?: string
+          document_type?: Database["public"]["Enums"]["document_type"]
+          full_name?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          email: string | null
+          full_name: string
+          id: string
+          phone: string
+          preferred_language: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          email?: string | null
+          full_name: string
+          id: string
+          phone: string
+          preferred_language?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          phone?: string
+          preferred_language?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      request_documents: {
+        Row: {
+          created_at: string | null
+          file_name: string
+          file_path: string
+          file_size: number
+          file_type: string
+          id: string
+          request_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          file_name: string
+          file_path: string
+          file_size: number
+          file_type: string
+          id?: string
+          request_id: string
+        }
+        Update: {
+          created_at?: string | null
+          file_name?: string
+          file_path?: string
+          file_size?: number
+          file_type?: string
+          id?: string
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "request_documents_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      requests: {
+        Row: {
+          address: string
+          completed_at: string | null
+          created_at: string | null
+          date_of_birth: string
+          document_type: Database["public"]["Enums"]["document_type"]
+          email: string | null
+          full_name: string
+          id: string
+          phone: string
+          place_of_birth: string
+          proxy_authorized: boolean | null
+          proxy_id_number: string | null
+          proxy_name: string | null
+          proxy_phone: string | null
+          qr_code: string
+          ready_at: string | null
+          reason: string | null
+          status: Database["public"]["Enums"]["request_status"] | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          address: string
+          completed_at?: string | null
+          created_at?: string | null
+          date_of_birth: string
+          document_type: Database["public"]["Enums"]["document_type"]
+          email?: string | null
+          full_name: string
+          id?: string
+          phone: string
+          place_of_birth: string
+          proxy_authorized?: boolean | null
+          proxy_id_number?: string | null
+          proxy_name?: string | null
+          proxy_phone?: string | null
+          qr_code: string
+          ready_at?: string | null
+          reason?: string | null
+          status?: Database["public"]["Enums"]["request_status"] | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          address?: string
+          completed_at?: string | null
+          created_at?: string | null
+          date_of_birth?: string
+          document_type?: Database["public"]["Enums"]["document_type"]
+          email?: string | null
+          full_name?: string
+          id?: string
+          phone?: string
+          place_of_birth?: string
+          proxy_authorized?: boolean | null
+          proxy_id_number?: string | null
+          proxy_name?: string | null
+          proxy_phone?: string | null
+          qr_code?: string
+          ready_at?: string | null
+          reason?: string | null
+          status?: Database["public"]["Enums"]["request_status"] | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      generate_qr_code: { Args: never; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "agent" | "citizen"
+      document_type:
+        | "birth_certificate"
+        | "residence_certificate"
+        | "marriage_certificate"
+        | "death_certificate"
+        | "other"
+      request_status:
+        | "pending"
+        | "in_review"
+        | "ready"
+        | "completed"
+        | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +350,22 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "agent", "citizen"],
+      document_type: [
+        "birth_certificate",
+        "residence_certificate",
+        "marriage_certificate",
+        "death_certificate",
+        "other",
+      ],
+      request_status: [
+        "pending",
+        "in_review",
+        "ready",
+        "completed",
+        "rejected",
+      ],
+    },
   },
 } as const
