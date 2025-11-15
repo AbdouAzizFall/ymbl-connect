@@ -1,54 +1,85 @@
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Clock, CheckCircle2, QrCode, Shield, Zap } from "lucide-react";
+import { FileText, Clock, CheckCircle2, QrCode, Shield, Zap, LogOut, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { ChatBot } from "@/components/ChatBot";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const Home = () => {
   const navigate = useNavigate();
+  const { toast } = useToast();
+  const [language, setLanguage] = useState("fr");
+  const [user, setUser] = useState<any>(null);
 
-  const services = [
-    {
-      icon: FileText,
-      title: "Extrait de naissance",
-      description: "Demande d'extrait de naissance en quelques clics",
-    },
-    {
-      icon: FileText,
-      title: "Certificat de résidence",
-      description: "Obtention rapide de votre certificat",
-    },
-    {
-      icon: FileText,
-      title: "Acte de mariage",
-      description: "Demande simplifiée d'acte de mariage",
-    },
-    {
-      icon: FileText,
-      title: "Autres documents",
-      description: "Divers documents administratifs disponibles",
-    },
-  ];
+  useEffect(() => {
+    const checkUser = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setUser(session?.user || null);
+    };
+    checkUser();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+      setUser(session?.user || null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    toast({
+      title: language === "wo" ? "Génn" : "Déconnexion",
+      description: language === "wo" ? "Yow génn na ci service bi" : "Vous êtes déconnecté",
+    });
+  };
 
   const features = [
     {
       icon: Clock,
-      title: "Gain de temps",
-      description: "Évitez les files d'attente à la mairie",
+      title: language === "wo" ? "Gain ci waxtu" : "Gain de temps",
+      description: language === "wo" ? "Taxaw ci file yi ci mairie" : "Évitez les files d'attente à la mairie",
     },
     {
       icon: CheckCircle2,
-      title: "Suivi en temps réel",
-      description: "Suivez l'avancement de votre demande",
+      title: language === "wo" ? "Suivi ci waxtu réel" : "Suivi en temps réel",
+      description: language === "wo" ? "Xool avancement demande bi" : "Suivez l'avancement de votre demande",
     },
     {
       icon: QrCode,
       title: "QR Code",
-      description: "Retrait rapide avec votre code unique",
+      description: language === "wo" ? "Jël gaw ak sa code bu yewul" : "Retrait rapide avec votre code unique",
     },
     {
       icon: Shield,
-      title: "Sécurisé",
-      description: "Vos données sont protégées",
+      title: language === "wo" ? "Sëkk" : "Sécurisé",
+      description: language === "wo" ? "Sa données yi dañu leen gëm" : "Vos données sont protégées",
+    },
+  ];
+
+  const services = [
+    {
+      icon: FileText,
+      title: language === "wo" ? "Extrait de naissance" : "Extrait de naissance",
+      description: language === "wo" ? "Demande extrait de naissance ci benn clik" : "Demande d'extrait de naissance en quelques clics",
+    },
+    {
+      icon: FileText,
+      title: language === "wo" ? "Certificat de résidence" : "Certificat de résidence",
+      description: language === "wo" ? "Jëlatu gaw sa certificat" : "Obtention rapide de votre certificat",
+    },
+    {
+      icon: FileText,
+      title: language === "wo" ? "Acte de mariage" : "Acte de mariage",
+      description: language === "wo" ? "Demande bu yomb acte de mariage" : "Demande simplifiée d'acte de mariage",
+    },
+    {
+      icon: FileText,
+      title: language === "wo" ? "Yeneeni documents" : "Autres documents",
+      description: language === "wo" ? "Ay documents administratifs yu ñeew" : "Divers documents administratifs disponibles",
     },
   ];
 
@@ -63,16 +94,32 @@ const Home = () => {
             </div>
             <div>
               <h1 className="text-xl font-bold text-foreground">Yeumbeul Digital Services</h1>
-              <p className="text-xs text-muted-foreground">Commune de Yeumbeul Sud</p>
+              <p className="text-xs text-muted-foreground">
+                {language === "wo" ? "Commune Yeumbeul Sud" : "Commune de Yeumbeul Sud"}
+              </p>
             </div>
           </div>
-          <div className="flex gap-3">
-            <Button variant="ghost" onClick={() => navigate("/dashboard")}>
-              Mes demandes
-            </Button>
-            <Button onClick={() => navigate("/request")}>
-              Nouvelle demande
-            </Button>
+          <div className="flex gap-3 items-center">
+            <LanguageSwitcher currentLanguage={language} onLanguageChange={setLanguage} />
+            {user ? (
+              <>
+                <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>
+                  <User className="w-4 h-4 mr-2" />
+                  {language === "wo" ? "Sama demandes" : "Mes demandes"}
+                </Button>
+                <Button variant="ghost" size="sm" onClick={handleSignOut}>
+                  <LogOut className="w-4 h-4 mr-2" />
+                  {language === "wo" ? "Génn" : "Déconnexion"}
+                </Button>
+                <Button onClick={() => navigate("/request")}>
+                  {language === "wo" ? "Demande bu bees" : "Nouvelle demande"}
+                </Button>
+              </>
+            ) : (
+              <Button onClick={() => navigate("/auth")}>
+                {language === "wo" ? "Dugg / Bind" : "Connexion / Inscription"}
+              </Button>
+            )}
           </div>
         </div>
       </header>
@@ -81,22 +128,34 @@ const Home = () => {
       <section className="container mx-auto px-4 py-16 md:py-24">
         <div className="max-w-4xl mx-auto text-center animate-fade-in">
           <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-            Vos documents administratifs
+            {language === "wo" 
+              ? "Sa documents administratif yi" 
+              : "Vos documents administratifs"}
             <span className="block bg-gradient-primary bg-clip-text text-transparent">
-              en quelques clics
+              {language === "wo" ? "ci benn clik" : "en quelques clics"}
             </span>
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Effectuez vos pré-demandes de documents en ligne et recevez une notification
-            lorsque votre document est prêt. Plus besoin d'attendre au guichet !
+            {language === "wo"
+              ? "Def sa pré-demandes ci internet te jël notification bu dem sa document bi amul. Taxaw bu yeungale ci guichet !"
+              : "Effectuez vos pré-demandes de documents en ligne et recevez une notification lorsque votre document est prêt. Plus besoin d'attendre au guichet !"}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg" onClick={() => navigate("/request")}>
-              Faire une demande
+            <Button 
+              size="lg" 
+              className="text-lg" 
+              onClick={() => user ? navigate("/request") : navigate("/auth")}
+            >
+              {language === "wo" ? "Def demande" : "Faire une demande"}
               <FileText className="ml-2 w-5 h-5" />
             </Button>
-            <Button size="lg" variant="outline" className="text-lg" onClick={() => navigate("/track")}>
-              Suivre ma demande
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="text-lg" 
+              onClick={() => user ? navigate("/track") : navigate("/auth")}
+            >
+              {language === "wo" ? "Suivi sama demande" : "Suivre ma demande"}
               <QrCode className="ml-2 w-5 h-5" />
             </Button>
           </div>
@@ -107,7 +166,7 @@ const Home = () => {
       <section className="container mx-auto px-4 py-16 bg-background/50">
         <div className="max-w-6xl mx-auto">
           <h3 className="text-3xl font-bold text-center mb-12 text-foreground">
-            Documents disponibles
+            {language === "wo" ? "Services yu ñu am" : "Services disponibles"}
           </h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service, index) => (
@@ -133,7 +192,7 @@ const Home = () => {
       <section className="container mx-auto px-4 py-16">
         <div className="max-w-6xl mx-auto">
           <h3 className="text-3xl font-bold text-center mb-12 text-foreground">
-            Pourquoi utiliser notre service ?
+            {language === "wo" ? "Njariñ yu bees" : "Pourquoi choisir nos services ?"}
           </h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
@@ -180,6 +239,8 @@ const Home = () => {
           </div>
         </div>
       </footer>
+
+      <ChatBot language={language} />
     </div>
   );
 };
