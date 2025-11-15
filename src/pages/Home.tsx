@@ -86,7 +86,7 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-gradient-hero">
       {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50 animate-fade-in">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-lg bg-gradient-primary flex items-center justify-center">
@@ -127,7 +127,7 @@ const Home = () => {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 md:py-24">
         <div className="max-w-4xl mx-auto text-center animate-fade-in">
-          <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
+          <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6 animate-slide-in">
             {language === "wo" 
               ? "Sa documents administratif yi" 
               : "Vos documents administratifs"}
@@ -143,7 +143,7 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
-              className="text-lg" 
+              className="text-lg hover:scale-105 transition-transform duration-300" 
               onClick={() => user ? navigate("/request") : navigate("/auth")}
             >
               {language === "wo" ? "Def demande" : "Faire une demande"}
@@ -152,7 +152,7 @@ const Home = () => {
             <Button 
               size="lg" 
               variant="outline" 
-              className="text-lg" 
+              className="text-lg hover:scale-105 transition-transform duration-300" 
               onClick={() => user ? navigate("/track") : navigate("/auth")}
             >
               {language === "wo" ? "Suivi sama demande" : "Suivre ma demande"}
@@ -163,16 +163,16 @@ const Home = () => {
       </section>
 
       {/* Services Grid */}
-      <section className="container mx-auto px-4 py-16 bg-background/50">
+      <section className="container mx-auto px-4 py-16 bg-background/50 animate-fade-in">
         <div className="max-w-6xl mx-auto">
-          <h3 className="text-3xl font-bold text-center mb-12 text-foreground">
+          <h3 className="text-3xl font-bold text-center mb-12 text-foreground animate-slide-in">
             {language === "wo" ? "Services yu ñu am" : "Services disponibles"}
           </h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service, index) => (
               <Card
                 key={index}
-                className="hover:shadow-lg transition-all duration-300 cursor-pointer border-border hover:border-primary/50"
+                className="hover:shadow-lg hover:scale-105 hover:-translate-y-1 transition-all duration-300 cursor-pointer border-border hover:border-primary/50"
                 onClick={() => navigate("/request")}
               >
                 <CardHeader>
@@ -189,15 +189,15 @@ const Home = () => {
       </section>
 
       {/* Features */}
-      <section className="container mx-auto px-4 py-16">
+      <section className="container mx-auto px-4 py-16 animate-fade-in">
         <div className="max-w-6xl mx-auto">
-          <h3 className="text-3xl font-bold text-center mb-12 text-foreground">
+          <h3 className="text-3xl font-bold text-center mb-12 text-foreground animate-slide-in">
             {language === "wo" ? "Njariñ yu bees" : "Pourquoi choisir nos services ?"}
           </h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="text-center">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-primary mx-auto mb-4 flex items-center justify-center shadow-md">
+              <div key={index} className="text-center hover:scale-105 transition-transform duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-primary mx-auto mb-4 flex items-center justify-center shadow-md hover:shadow-lg transition-shadow duration-300">
                   <feature.icon className="w-8 h-8 text-white" />
                 </div>
                 <h4 className="text-xl font-semibold mb-2 text-foreground">{feature.title}</h4>

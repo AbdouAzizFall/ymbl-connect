@@ -118,7 +118,7 @@ const Auth = () => {
 
   return (
     <div className="min-h-screen bg-gradient-hero flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+      <div className="w-full max-w-md animate-fade-in">
         <Button
           variant="ghost"
           onClick={() => navigate("/")}
@@ -128,8 +128,8 @@ const Auth = () => {
           Retour à l'accueil
         </Button>
 
-        <Card className="shadow-lg">
-          <CardHeader className="text-center">
+        <Card className="shadow-lg hover:shadow-2xl transition-shadow duration-300">
+          <CardHeader className="text-center animate-slide-in">
             <CardTitle className="text-2xl">Yeumbeul Digital Services</CardTitle>
             <CardDescription>
               Accédez à vos services administratifs en ligne
